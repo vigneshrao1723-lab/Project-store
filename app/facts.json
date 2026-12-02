@@ -1,8 +1,8 @@
 {
-  "tests": 1237,
+  "tests": 1250,
   "skipped": 3,
   "security_tests": 350,
   "coverage": 97,
-  "statements": 2499,
+  "statements": 2524,
   "missed": 86
 }

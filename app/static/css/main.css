@@ -48,7 +48,7 @@ ul.plain, ol.plain { list-style: none; margin: 0; padding: 0; }
 .big-code { font: 800 clamp(4rem, 14vw, 9rem)/.9 var(--font-display); font-stretch: 125%; margin: 0 0 .15em; background: linear-gradient(transparent 62%, var(--violet) 62%, var(--violet) 92%, transparent 92%); display: inline-block; }
 
 /* test bar and header */
-.testbar { background: var(--amber); color: var(--ink); font: 600 .8125rem/1.3 var(--font-display); text-align: center; padding: .45rem max(var(--gutter), env(safe-area-inset-right)) .45rem max(var(--gutter), env(safe-area-inset-left)); }
+.testbar { background: var(--amber); color: var(--ink); font: 600 .85rem/1.3 var(--font-display); text-align: center; padding: .45rem max(var(--gutter), env(safe-area-inset-right)) .45rem max(var(--gutter), env(safe-area-inset-left)); }
 .site-header { border-bottom: 1px solid var(--line); background: rgb(var(--night-rgb) / .9); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 20; }
 .bar { display: flex; align-items: center; gap: 1.25rem; padding-block: .85rem; flex-wrap: wrap; }
 .wordmark { display: inline-flex; align-items: center; gap: .6rem; font: 800 1.2rem/1 var(--font-display); font-stretch: 125%; letter-spacing: -0.02em; text-decoration: none; color: var(--white); }
@@ -686,13 +686,15 @@ html.cookie-ok .cookie-note { display: none; }
 html.js .nojs-only { display: none; }      /* motion-boot.js adds .js in <head>; without it the Update buttons show */
 
 /* ===== Touch targets (v1.4.2): 44 x 44 px for anything a finger presses, on phones, tablets and any coarse pointer ===== */
-@media (pointer: coarse), (max-width: 620px) {
-  select, input:not([type="checkbox"]):not([type="radio"]), textarea { font-size: 16px; }     /* under 16px iOS zooms the page on focus */
+@media (pointer: coarse), (hover: none), (max-width: 620px) {
+  select, input:not([type="checkbox"]):not([type="radio"]), textarea { font-size: 16px; }
+  .search input, .result-bar select, .stock-form input[type="number"] { font-size: 16px; }     /* under 16px iOS zooms the page on focus */
   .wordmark, .linkish, .btn, .check, select, input:not([type="checkbox"]):not([type="radio"]) { min-height: 44px; }
   .nav a, .nav .linkish, .cart-link { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; padding-inline: .3rem; }
   .foot li { padding: 0; }
-  .foot li a, .table td a, .admin-nav a, .filters li a, .hero-actions a, .section-head a, .inv-actions a, .err-actions a, .tabs a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+  .foot li a, .table td a, .admin-nav a, .filters li a, .hero-actions a, .section-head a, .inv-actions a, .err-actions a, .tabs a, .crumbs a, .line h3 a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
   .filters li a, .admin-nav a { display: flex; }
+  summary { min-height: 44px; padding-block: .6rem; }
   .stepper button { min-width: 44px; min-height: 44px; }
   .stock-form input[type="number"] { min-width: 44px; }
 }
