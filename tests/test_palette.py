@@ -180,7 +180,7 @@ def test_the_scroll_loop_drives_the_background_and_there_is_still_exactly_one_lo
 def test_quality_rules_are_in_the_module():
     src = (JS / "fx-bg.js").read_text(encoding="utf-8")
     assert "Math.min(window.devicePixelRatio || 1, 1.5) * 0.5" in src and "phone ? 0.35" in src
-    assert "frames < 40" in src and "sum / 40 > 42" in src                     # 24 fps is 41.7 ms a frame
+    assert "++frames === 40" in src and "sum > 1360" in src and "sum > 2000" in src    # every 40 frames: over 34 ms (30 fps) lower the scale; over 50 ms (20 fps) at the floor, fx-lite
     assert "prefers-reduced-motion" in src and 'indexOf("bg3d")' in src and 'contains("fx-lite")' in src
     assert "getContext(\"webgl\"" in src and "COMPILE_STATUS" in src and "LINK_STATUS" in src and "webglcontextlost" in src
 

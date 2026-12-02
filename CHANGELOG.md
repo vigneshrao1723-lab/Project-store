@@ -2,6 +2,18 @@
 
 Dates are commit dates. The newest release is first.
 
+## 1.4.2 (unreleased, branch `fix/smooth-responsive`)
+
+Smoother and steadier pages, and every control checked. No animation changed: same effects, same order, same look. Only how they are rendered, and the layout under them, changed. The measurements are in `ProjectStore-demo/REPORT_v1.4.2_smooth_responsive.md`.
+
+* **No layout shift when the fonts arrive.** Archivo and Source Serif 4 are preloaded; every `font:` shorthand now carries a line-height (it used to fall back to `normal`, which depends on the font's metrics, so boxes changed height at the swap); the header search field has a fixed height; flash messages leave the page flow before the scripts run (`motion-boot.js` sets `fx-ui` in `<head>`), so they no longer push the page down. Layout-shift score on the busiest pages fell from 0.013 to 0.002 (home), 0.049 to 0.009 (checkout).
+* **Fewer style recalculations on the shelf.** The looping shelf is driven by `--sx`, so `fx-scroll.js` stops writing `--p` on it every scroll frame.
+* **Weak devices.** The 3D background re-checks its frame time every 40 frames instead of once at start: under 30 fps it lowers its render scale again (floor 0.25); at the floor and under 20 fps it hands over to `fx-lite`. A normal laptop never gets there.
+* **Works without JavaScript.** Add to cart, change quantity and remove are plain form posts (`POST /cart/add`, `/cart/update`, `/cart/remove`, CSRF-protected, same service functions as the JSON API); `app.js` still takes the forms over when it runs. An "Update" button shows only without script (`html.js` is set in `<head>`). Browse, add, cart, checkout and the practice gateway were walked with JavaScript off. Razorpay's own checkout needs JavaScript and cannot work without it.
+* **Touch targets.** On phones, tablets and any coarse pointer, header, footer, filter, table and admin links, steppers, selects and form fields are at least 44 x 44 px, and form fields are 16 px so iOS does not zoom. Small labels (status pills, order and checkout steps, the chart axis) are at least 13.6 px.
+* **Safe areas.** `viewport-fit=cover` with `env(safe-area-inset-*)` padding on the page gutters, the test bar and the toasts.
+* **Tests.** `test_link_smoke.py` (every internal link and in-page anchor for visitor, buyer and admin; every POST form has a CSRF token), `test_cart_nojs.py`, `test_layout_stability.py`.
+
 ## 1.4.1 (unreleased, branch `fix/shelf-autoplay-hidden-pause`)
 
 A small fix to the home shelf ("The whole shelf, side by side").

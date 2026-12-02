@@ -42,7 +42,7 @@ def test_e4_route_walk_every_route_outside_the_public_list_needs_sign_in(app):
     """Item 4: walk the whole url_map. A signed-out visitor gets nothing from any non-public route, for any method."""
     rules = _rules(app)
     assert len(rules) >= 60, len(rules)
-    unknown = [r for r, _, _ in rules if r not in PUBLIC and not r.startswith(("/admin", "/api/v1", "/checkout", "/orders", "/logout"))]
+    unknown = [r for r, _, _ in rules if r not in PUBLIC and not r.startswith(("/admin", "/api/v1", "/checkout", "/orders", "/logout", "/cart/"))]
     assert not unknown, f"routes that are neither public nor under a protected prefix: {unknown}"
     c, leaks = app.test_client(), []
     for rule, path, methods in rules:

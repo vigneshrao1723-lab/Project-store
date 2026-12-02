@@ -4,14 +4,14 @@
    broken motion.js can show the loader at most once per session. Storage that is blocked or unavailable, and
    prefers-reduced-motion, both mean no loader. */
 (function () {
-  document.documentElement.classList.add("js");      // lets the stylesheet hide the controls that only exist for people without the script
+  document.documentElement.classList.add("js");      // hides the no-script-only controls
   try {
     var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!calm && !window.sessionStorage.getItem("ps-intro")) {
       window.sessionStorage.setItem("ps-intro", "1");
       document.documentElement.classList.add("intro-run");
     }
-    // Toasts sit outside the page flow once fx-ui.js runs; claim that now so the flash message never pushes <main> down (fx-ui.js removes it if toasts are switched off).
+    // fx-ui moves toasts out of the flow; set early so they never push <main> down
     if (!calm) document.documentElement.classList.add("fx-ui");
   } catch (e) { /* no storage, no loader */ }
 })();

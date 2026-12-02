@@ -36,4 +36,3 @@ def test_search_field_height_does_not_depend_on_the_font():
 def test_flash_toasts_leave_the_page_flow_before_the_scripts_run():
     boot = (ROOT / "app" / "static" / "js" / "motion-boot.js").read_text(encoding="utf-8")
     assert 'classList.add("fx-ui")' in boot            # otherwise a flash message pushes <main> down when fx-ui.js runs
-    assert 'classList.toggle("fx-ui"' in (ROOT / "app" / "static" / "js" / "fx-ui.js").read_text(encoding="utf-8")

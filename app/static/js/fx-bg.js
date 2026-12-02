@@ -95,10 +95,8 @@
           last = now;
           if (dt > 0 && dt < 250) {
             t += (dt / 1000) * speed;
-            if (frames < 40) {                                // adaptive quality: slow start, one drop of the scale
-              sum += dt; frames++;
-              if (frames === 40 && sum / 40 > 42 && scale > 0.25) scale *= 0.6;
-            }
+            sum += dt;                                        // adaptive quality, every 40 frames: under 30 fps lower the scale; at the floor and under 20 fps, fx-lite
+            if (++frames === 40) { if (sum > 1360 && scale > 0.25) scale *= 0.6; else if (sum > 2000) root.classList.add("fx-lite"); frames = sum = 0; }
           }
           draw();
           return true;

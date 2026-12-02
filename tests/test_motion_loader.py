@@ -152,11 +152,11 @@ def test_boot_adds_the_class_once_per_session_and_never_throws():
                          text=True, timeout=30)
     assert out.returncode == 0, out.stderr
     r = json.loads(out.stdout)
-    assert r["first"]["classes"] == ["intro-run"] and r["first"]["store"] == {"ps-intro": "1"}     # flag set at the start
-    assert r["second"]["classes"] == []                         # same session: no loader
-    assert r["reduced"]["classes"] == [] and r["reduced"]["store"] == {}
-    assert r["blocked"]["classes"] == []                        # storage blocked: no loader, no exception
-    assert r["noMatchMedia"]["classes"] == ["intro-run"]        # an old browser without matchMedia still works
+    assert r["first"]["classes"] == ["js", "intro-run", "fx-ui"] and r["first"]["store"] == {"ps-intro": "1"}     # flag set at the start
+    assert r["second"]["classes"] == ["js", "fx-ui"]                         # same session: no loader
+    assert r["reduced"]["classes"] == ["js"] and r["reduced"]["store"] == {}
+    assert r["blocked"]["classes"] == ["js"]                        # storage blocked: no loader, no exception
+    assert r["noMatchMedia"]["classes"] == ["js", "intro-run", "fx-ui"]        # an old browser without matchMedia still works
 
 
 MOTION_HARNESS = r"""

@@ -239,6 +239,15 @@ The long comments that used to open each script live here, so the scripts stay i
 * **fx-pay.js.** The payment success sequence is plain CSS and plays as the page paints; this file switches it off when the same order already played it in this browser session (sessionStorage key `ps-paid-<order>`). With storage blocked it just plays again.
 * **contact-map.js (v1.4).** Creates the Google Maps iframe only when "Load map" is pressed, and only for a `https://maps.google.com/` source; see "Contact form" below.
 
+### Layout stability and touch (v1.4.2)
+
+* **Font swap.** `font-display: swap` stays, but nothing may change size at the swap: fonts are preloaded in `base.html`, every `font:` shorthand has a line-height (`tests/test_layout_stability.py` fails on one that does not; Archivo's own `normal` is 1.09, Source Serif 4's 1.38), and the header search field has a fixed height.
+* **Toasts.** `html.fx-ui` makes `.flashes` fixed. `motion-boot.js` sets it in `<head>` (reduced motion excepted), so a flash message never takes room in the flow first.
+* **Shelf.** In loop mode nothing reads `--p`, so `pin().apply` leaves it alone for `.is-loop` sections.
+* **3D background.** Every 40 frames: average over 34 ms, lower `scale` by 0.6 (floor 0.25); at the floor and over 50 ms, add `fx-lite`.
+* **No-JS cart.** `POST /cart/add|update|remove` in `blueprints/cart.py` call `services/cart.py`; `app.js` cancels the forms' submit and uses the JSON API. `html.js .nojs-only` hides the Update button when the script runs.
+* **Touch.** One block at the end of `main.css` (`pointer: coarse`, or width up to 620 px) sets 44 px minimums; links inside a sentence (the consent line) stay inline.
+
 ## Tuning the motion
 
 Every number someone is likely to want to change is a CSS custom property in `static/css/fx-tuning.css`, loaded before `motion3.css`: overall speed, travel distance, stagger, easing, tilt and magnet strength, parallax strength, how far the showcase covers start from the side, loader length, the Add to cart and payment-mark lengths, the marquee speed, and the shelf loop's drift speed and push strength. Change a value and reload; nothing else needs editing. `fx-cart.js`, `fx-pay.js` and `motion.js` read the same properties, so the scripted effects follow.

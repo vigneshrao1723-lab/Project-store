@@ -31,7 +31,7 @@ TABLET = media_block("(max-width: 900px)")
 
 def test_the_viewport_meta_tag_is_device_width_and_does_not_block_zooming():
     tag = re.search(r'<meta name="viewport" content="([^"]*)">', BASE).group(1)
-    assert tag == "width=device-width, initial-scale=1"          # no maximum-scale or user-scalable=no
+    assert tag == "width=device-width, initial-scale=1, viewport-fit=cover"          # no maximum-scale or user-scalable=no
 
 
 def test_form_controls_are_at_least_16px_on_phones_so_ios_does_not_zoom_into_them():

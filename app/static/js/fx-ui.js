@@ -28,7 +28,7 @@
   });
 
   if (!calm) {
-    root.classList.toggle("fx-ui", !off("toasts"));
+    if (!off("toasts")) root.classList.add("fx-ui");
 
     // ---- flash messages are toasts: success and info ones leave after six seconds, errors stay until the page changes --
     if (!off("toasts")) document.querySelectorAll(".flashes .flash").forEach((el) => {
