@@ -4,7 +4,7 @@
   "use strict";
   const calm = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const root = document.documentElement;
-  const off = (name) => root.classList.contains("fx-off-" + name);      // the one list of switches is OFF in fx-scroll.js
+  const off = (name) => root.classList.contains("fx-off-" + name);    
   const timers = [], observers = [];
   const later = (fn, ms) => { const t = setTimeout(fn, ms); timers.push(t); return t; };
 
@@ -13,12 +13,12 @@
   document.addEventListener("submit", (e) => {
     const form = e.target;
     if (off("forms")) return;
-    if (e.defaultPrevented || !form || form.tagName !== "FORM") return;       // the add-to-cart form handles itself (and disables its button)
+    if (e.defaultPrevented || !form || form.tagName !== "FORM") return;  
     if (posting.has(form)) { e.preventDefault(); return; }
     posting.add(form);
     const btn = e.submitter || form.querySelector('button[type="submit"], button:not([type])');
     if (btn && btn.classList.contains("btn")) { btn.classList.add("is-loading"); btn.setAttribute("aria-busy", "true"); }
-    later(() => release(form, btn), 15000);                                   // a request that never answers must not lock the form
+    later(() => release(form, btn), 15000);
   });
   function release(form, btn) { posting.delete(form); if (btn) { btn.classList.remove("is-loading"); btn.removeAttribute("aria-busy"); } }
   window.addEventListener("pageshow", (e) => {                                // back to a page from the cache: forms are usable again
@@ -28,7 +28,7 @@
   });
 
   if (!calm) {
-    if (!off("toasts")) root.classList.add("fx-ui");
+    root.classList.toggle("fx-ui", !off("toasts"));
 
     // ---- flash messages are toasts: success and info ones leave after six seconds, errors stay until the page changes --
     if (!off("toasts")) document.querySelectorAll(".flashes .flash").forEach((el) => {

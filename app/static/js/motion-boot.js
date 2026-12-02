@@ -10,6 +10,8 @@
       window.sessionStorage.setItem("ps-intro", "1");
       document.documentElement.classList.add("intro-run");
     }
+    // Toasts sit outside the page flow once fx-ui.js runs; claim that now so the flash message never pushes <main> down (fx-ui.js removes it if toasts are switched off).
+    if (!calm) document.documentElement.classList.add("fx-ui");
   } catch (e) { /* no storage, no loader */ }
 })();
 // The cookie notice (v1.4): once dismissed it stays hidden, decided here so it never flashes. localStorage only

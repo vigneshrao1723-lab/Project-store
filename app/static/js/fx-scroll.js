@@ -102,7 +102,7 @@
       },
       apply({ p, top: t }) {
         if (sec.__top !== t) { sec.__top = t; sec.style.setProperty("--fx-top", t + "px"); }
-        put(sec, "--p", clamp(p));
+        if (!sec.classList.contains("is-loop")) put(sec, "--p", clamp(p));
         if (sec.__pre !== p < 0.2) { sec.__pre = p < 0.2; sec.classList.toggle("is-pre", sec.__pre); }
       },
       stale() { stale = true; },

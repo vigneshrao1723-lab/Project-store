@@ -211,17 +211,17 @@ html.fx-on .site-header.is-condensed .wordmark { transform: scale(.88); }
 .sc-l1, .sc-n1 { --a: -1; --b: .36; }
 .sc-l2, .sc-n2 { --a: .3; --b: .7; }
 .sc-l3, .sc-n3 { --a: .64; --b: 9; }
-.sc-count { margin: 0; position: absolute; left: var(--gutter); bottom: 1.4rem; font: 800 .95rem var(--font-display); letter-spacing: .12em; font-variant-numeric: tabular-nums; color: var(--white); }
+.sc-count { margin: 0; position: absolute; left: var(--gutter); bottom: 1.4rem; font: 800 .95rem/1.09 var(--font-display); letter-spacing: .12em; font-variant-numeric: tabular-nums; color: var(--white); }
 .sc-num { display: inline-grid; }
 .sc-num b { grid-area: 1 / 1; font-weight: 800; }
 /* a "Scroll" cue at the foot of the stage, gone once the reader has started */
 .sc-cue { display: none; margin: 0; position: absolute; left: 50%; bottom: 1.4rem; translate: -50% 0; flex-direction: column; align-items: center; gap: .35rem;
-  font: 700 .72rem var(--font-display); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); opacity: clamp(0, calc(1 - var(--p) * 10), 1); }
+  font: 700 .72rem/1.09 var(--font-display); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); opacity: clamp(0, calc(1 - var(--p) * 10), 1); }
 .sc-cue i { display: block; width: 2px; height: 26px; background: var(--amber); transform-origin: 50% 0; animation: fx-cue 1.6s var(--fx-ease) infinite; }
 html.fx-on .sc-cue { display: flex; }
 .sc-cue, .sc-hint { background: rgb(var(--night-rgb) / .8); padding: .35rem .9rem; border-radius: 99px; }
 @keyframes fx-cue { 0% { transform: scaleY(0); opacity: 1; } 60% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
-.sc-hint { display: none; margin: 0; position: absolute; left: 50%; top: 1.4rem; translate: -50% 0; text-align: center; font: 700 .85rem var(--font-display); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); opacity: clamp(0, calc(1 - var(--p) * 7), 1); }
+.sc-hint { display: none; margin: 0; position: absolute; left: 50%; top: 1.4rem; translate: -50% 0; text-align: center; font: 700 .85rem/1.09 var(--font-display); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); opacity: clamp(0, calc(1 - var(--p) * 7), 1); }
 html.fx-on [data-fx="pin"]:not(.pin-soft) .sc-hint { display: block; }
 @media (max-width: 899px) { html.fx-on .sc-hint, html.fx-on .sc-cue { display: none; } .sc-count { position: static; margin-top: .6rem; } }
 @media (min-width: 900px) {
@@ -243,7 +243,7 @@ html.fx-on [data-fx="pin"]:not(.pin-soft) .sc-hint { display: block; }
 .sc-side { align-self: center; }
 .sc-side .chips { display: flex; flex-wrap: wrap; gap: .4rem; }
 .sc-price { font: 800 clamp(1.8rem, 3vw, 2.4rem)/1 var(--font-display); margin: 0 0 .3rem; }
-.sc-note { margin: 0; font: 600 .92rem var(--font-display); color: var(--muted); }
+.sc-note { margin: 0; font: 600 .92rem/1.09 var(--font-display); color: var(--muted); }
 @media (min-width: 900px) {
   .scene-stage { grid-template-columns: minmax(0, 1fr) minmax(0, min(46rem, 52%)) minmax(0, 1fr); gap: clamp(16px, 3vw, 40px); max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gutter); height: 100%; }
   .scene .sc-l { --dir: -.7; --s: .05; }
@@ -303,7 +303,7 @@ html.fx-on [data-fx="clip"].is-in { clip-path: inset(0 0 0 0); }
 /* one timeline: four equal steps, a number badge on the drawn line, title and one sentence under it, all on one baseline */
 .tl-wrap .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--g); margin: 0; padding: 0; position: relative; z-index: 1; }
 .tl-wrap .steps li { display: flex; flex-direction: column; align-items: center; text-align: center; gap: .55rem; }
-.tl-n { display: grid; place-items: center; width: var(--node); height: var(--node); border-radius: 50%; background: var(--amber); color: var(--ink); font: 800 1.05rem var(--font-display); outline: 6px solid var(--night); position: relative; z-index: 1; }      /* a ring of page colour hides the line behind the badge */
+.tl-n { display: grid; place-items: center; width: var(--node); height: var(--node); border-radius: 50%; background: var(--amber); color: var(--ink); font: 800 1.05rem/1.09 var(--font-display); outline: 6px solid var(--night); position: relative; z-index: 1; }      /* a ring of page colour hides the line behind the badge */
 .tl-wrap .steps h3 { margin: .35rem 0 0; font-size: 1.1rem; font-stretch: 108%; }
 .tl-wrap .steps p { margin: 0; color: var(--muted); font-size: .95rem; max-width: 22ch; }
 /* the line runs from the first badge's centre to the last one's, behind the badges */
@@ -359,7 +359,7 @@ html:is(.fx-on, .fx-shelf-rm):not(.fx-off-shelf-loop) [data-fx="hscroll"].is-loo
 /* marquee: a slow ticker of what the store is built with. CSS only; it pauses on hover and stops for reduced motion. */
 .stack-band { border-bottom: 1px solid var(--line); background: rgb(var(--panel-rgb) / .96); overflow: hidden; }
 .marquee { display: flex; }
-.mq-row { display: flex; flex: none; gap: 2.2rem; margin: 0; padding: .8rem 2.2rem .8rem 0; font: 700 .85rem var(--font-display); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.mq-row { display: flex; flex: none; gap: 2.2rem; margin: 0; padding: .8rem 2.2rem .8rem 0; font: 700 .85rem/1.09 var(--font-display); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 .mq-row li::before { content: ""; display: inline-block; width: .5rem; height: .5rem; background: var(--amber); margin-right: .7rem; }
 html.fx-on:not(.fx-off-marquee) .mq-row { animation: fx-marquee calc(38s / var(--marquee-speed, 1)) linear infinite; }
 @keyframes fx-marquee { to { transform: translate3d(-100%, 0, 0); } }
