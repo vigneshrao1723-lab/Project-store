@@ -4,7 +4,7 @@
 <html lang="en" data-fx-off="{{ fx_off | join(' ') }}">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="csrf-token" content="{{ csrf_token() }}">
   <title>{% block title %}Project Store{% endblock %}{% if self.title() | trim != 'Project Store' %} | Project Store{% endif %}</title>
   <meta name="description" content="{% block description %}Finished engineering projects with working source, a setup guide and architecture notes.{% endblock %}">

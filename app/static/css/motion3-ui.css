@@ -5,7 +5,7 @@
    Pieces that need the script wait for html.fx-ui, which fx-ui.js sets only when it is running. */
 
 /* ---- checkout progress: Cart, Details, Pay, Done. Decorative (aria-hidden); the current step's line draws in. ---- */
-.stp { display: flex; list-style: none; margin: 1.4rem 0 1.4rem; padding: 0; font: 700 .78rem/1.09 var(--font-display); letter-spacing: .08em; text-transform: uppercase; counter-reset: stp; }
+.stp { display: flex; list-style: none; margin: 1.4rem 0 1.4rem; padding: 0; font: 700 .85rem/1.09 var(--font-display); letter-spacing: .08em; text-transform: uppercase; counter-reset: stp; }
 .stp li { flex: 1; position: relative; padding-top: 1.6rem; color: var(--muted); counter-increment: stp; }
 .stp li::before { content: counter(stp); position: absolute; top: 0; left: 0; display: grid; place-items: center; width: 1.2rem; height: 1.2rem; border: 2px solid var(--muted); background: var(--night); color: var(--white); font: 800 .65rem/1.09 var(--font-display); letter-spacing: 0; }
 .stp li.is-done { color: var(--white); }
@@ -37,7 +37,7 @@ html.fx-on .stp li.is-arriving .stp-line::after { animation: fx-stp calc(760ms /
 @keyframes fx-spin { to { transform: rotate(360deg); } }
 
 /* ---- flash messages become toasts: they slide in, success and info ones drain a timer line and slide out ---- */
-html.fx-ui .flashes { position: fixed; z-index: 40; bottom: 1rem; right: 1rem; width: min(26rem, calc(100% - 2rem)); max-width: none; margin: 0; padding: 0; }
+html.fx-ui .flashes { position: fixed; z-index: 40; bottom: max(1rem, env(safe-area-inset-bottom)); right: max(1rem, env(safe-area-inset-right)); width: min(26rem, calc(100% - 2rem)); max-width: none; margin: 0; padding: 0; }
 html.fx-ui .flashes .flash { position: relative; overflow: hidden; margin: 0 0 .5rem; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; border-left-width: 6px; animation: fx-toast-in calc(420ms / var(--fx-speed, 1)) var(--fx-ease) both; }
 html.fx-ui .flashes .flash-success { border-left-color: var(--amber); }
 html.fx-ui .flashes .flash-error { border-left-color: var(--harley); }
@@ -56,7 +56,7 @@ html.fx-ui .flashes .flash.is-leaving { animation: fx-toast-out calc(360ms / var
 @keyframes fx-bob { 50% { transform: translate3d(0, -7px, 0); } }
 
 /* ---- order detail: Placed, Paid, Ready to download. The line draws; the steps that are reached are filled. ---- */
-.otl { display: grid; grid-template-columns: repeat(3, 1fr); list-style: none; margin: 1.2rem 0 1.6rem; padding: 0; font: 700 .8rem/1.09 var(--font-display); letter-spacing: .06em; text-transform: uppercase; counter-reset: otl; }
+.otl { display: grid; grid-template-columns: repeat(3, 1fr); list-style: none; margin: 1.2rem 0 1.6rem; padding: 0; font: 700 .85rem/1.09 var(--font-display); letter-spacing: .06em; text-transform: uppercase; counter-reset: otl; }
 .otl li { position: relative; padding-top: 1.6rem; color: var(--muted); counter-increment: otl; }
 .otl li::before { content: ""; position: absolute; top: 0; left: 0; width: 1.2rem; height: 1.2rem; border: 2px solid var(--muted); background: var(--night); }
 .otl li.is-done { color: var(--white); }

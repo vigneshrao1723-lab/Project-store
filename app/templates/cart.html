@@ -11,7 +11,8 @@
     <div class="lines">
       <h2 class="sr">Projects in your cart</h2>
       {% for l in cart.lines %}
-      <div class="line" data-line="{{ l.product_id }}" data-unit="{{ l.unit_paise }}">
+      <form class="line" method="post" action="{{ url_for('cart.update') }}" data-line="{{ l.product_id }}" data-unit="{{ l.unit_paise }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="product_id" value="{{ l.product_id }}">
         <div>
           <h3><a href="{{ url_for('shop.product', slug=l.slug) }}">{{ l.title }}</a></h3>
           <p class="sub num">{{ l.unit_paise | inr }} each</p>
@@ -20,12 +21,13 @@
         </div>
         <div class="qty-cell stepper" role="group" aria-label="Quantity for {{ l.title }}">
           <button type="button" data-cart-step="-1" aria-label="One fewer">−</button>
-          <input type="number" value="{{ l.qty }}" min="1" max="{{ [l.stock, 5] | min if l.stock else 1 }}" aria-label="Quantity">
+          <input type="number" name="qty" value="{{ l.qty }}" min="1" max="{{ [l.stock, 5] | min if l.stock else 1 }}" aria-label="Quantity">
           <button type="button" data-cart-step="1" aria-label="One more">+</button>
+        <button class="btn ghost nojs-only" type="submit">Update</button>
         </div>
         <div class="line-total" data-line-total>{{ l.line_paise | inr }}</div>
-        <button type="button" class="linkish remove" data-cart-remove>Remove</button>
-      </div>
+        <button type="submit" class="linkish remove" formaction="{{ url_for('cart.remove') }}" data-cart-remove>Remove</button>
+      </form>
       {% endfor %}
     </div>
     <aside class="summary" aria-label="Order summary">

@@ -4,6 +4,7 @@
    broken motion.js can show the loader at most once per session. Storage that is blocked or unavailable, and
    prefers-reduced-motion, both mean no loader. */
 (function () {
+  document.documentElement.classList.add("js");      // lets the stylesheet hide the controls that only exist for people without the script
   try {
     var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!calm && !window.sessionStorage.getItem("ps-intro")) {

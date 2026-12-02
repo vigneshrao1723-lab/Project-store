@@ -94,6 +94,7 @@
       });
       if (!cart.lines.length) location.reload();
     };
+    cartRoot.addEventListener("submit", (e) => e.preventDefault());      // the rows are plain forms for people without the script
     cartRoot.addEventListener("click", async (e) => {
       const row = e.target.closest("[data-line]");
       if (!row) return;
